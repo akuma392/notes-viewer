@@ -442,6 +442,8 @@ a {
 }
 
 .mac-terminal {
+  max-width: 100%;
+  min-width: 0;
   margin: 20px 0;
   border-radius: 12px;
   overflow: hidden;
@@ -454,6 +456,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
   padding: 10px 14px;
   background: var(--terminal-bar);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -482,6 +486,10 @@ a {
 }
 
 .mac-terminal-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.78rem;
   color: var(--terminal-text);
   opacity: 0.85;
@@ -490,6 +498,7 @@ a {
 
 .copy-btn {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
@@ -502,13 +511,76 @@ a {
 }
 
 .mac-terminal-body {
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
-  padding: 16px 18px;
+  padding: clamp(12px, 4vw, 18px);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   color: var(--terminal-text);
-  font-size: 0.88rem;
+  font-size: clamp(0.74rem, 3vw, 0.88rem);
   line-height: 1.55;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-left {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .brand-link {
+    min-width: 0;
+    gap: 5px;
+    font-size: 0.85rem;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-item {
+    gap: 4px;
+    padding: 7px 8px;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .detail-card {
+    padding: 18px;
+  }
+
+  .mac-terminal-bar {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-link {
+    font-size: 0.76rem;
+  }
+
+  .nav-item {
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .header-actions .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 .mac-terminal-body .hljs-comment,
